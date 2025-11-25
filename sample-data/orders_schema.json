@@ -1,0 +1,7 @@
+[
+  {"name": "id", "type": "bigint"},
+  {"name": "order_date", "type": "timestamp"},
+  {"name": "customer_id", "type": "bigint"},
+  {"name": "amount", "type": "decimal(10,2)"},
+  {"name": "status", "type": "varchar(32)"}
+]

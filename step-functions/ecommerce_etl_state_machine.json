@@ -1,0 +1,28 @@
+{   
+  "Comment": "E2E ETL Orchestration for E-commerce Data Pipeline",
+  "StartAt": "TriggerGlueJob",
+  "States": {
+    "TriggerGlueJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:REGION:ACCOUNT_ID:function:trigger-glue-job",
+        "Payload": {
+          "table.$": "$.table"
+        }
+      },
+      "Next": "NotifySuccess"
+    },
+    "NotifySuccess": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:REGION:ACCOUNT_ID:function:notify-success",
+        "Payload": {
+          "table.$": "$.table"
+        }
+      },
+      "End": true
+    }
+  }
+}

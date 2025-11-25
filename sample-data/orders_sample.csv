@@ -1,0 +1,4 @@
+id,order_date,customer_id,amount,status
+1,2025-11-01 10:00:00,1001,250.00,shipped
+2,2025-11-02 11:30:00,1002,99.99,processing
+3,2025-11-03 09:15:00,1003,150.50,cancelled
